@@ -1,0 +1,154 @@
+/* ---- Schriften lokal (statt Google Fonts): keine Daten gehen an Dritte ---- */
+@font-face {
+    font-family: 'Alike';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/alike-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/inter-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+    --bs-body-font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Alike', serif;
+}
+
+.accordion-button {
+    font-family: var(--bs-body-font-family);
+}
+
+.hero-logo {
+    max-width: 480px;
+    width: 100%;
+    height: auto;
+}
+
+/* Hover: Card hebt sich leicht an */
+.card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+article.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, .15) !important;
+}
+article.card button { cursor: zoom-in; }
+
+/* Hochformat-Fotos passen im Modal auf den Bildschirm */
+#bildGross { max-height: 75vh; }
+
+.card-hover { transition: transform .2s ease, box-shadow .2s ease; }
+.card-hover:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
+
+.carousel-caption {
+    background: linear-gradient(160deg, #fff4e6 0%, #ffd9b3 55%, #f4b183 100%);
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+body {
+    background-color: #fffaf0;
+}
+
+:root {
+    --bs-link-color: #a8512d;
+    --bs-link-hover-color: #783419;
+    --bs-link-color-rgb: 168, 81, 45;
+    --bs-link-hover-color-rgb: 120, 52, 25;
+}
+.nav-pills { --bs-nav-pills-link-active-bg: #a8512d; }
+.karten-nav {
+    top: 1.5rem;
+    --bs-list-group-active-bg: #ffe2c2;
+    --bs-list-group-active-color: #3a2418;
+    --bs-list-group-active-border-color: #f4b183;
+}
+/* Belegungsbalken */
+.progress { --bs-progress-bar-bg: #f1dc82; --bs-progress-bg: #f3efe4; }
+.progress-anfrage { --bs-progress-bar-bg: #d9a92b; }
+.accordion {
+    --bs-accordion-active-color: #3a2418;
+    --bs-accordion-active-bg: #fff1d6;
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(244, 177, 131, .4);
+}
+
+/* Wörter mit Tooltip kennzeichnen */
+.hinweis {
+    text-decoration: underline dotted;
+    text-underline-offset: .25em;
+    cursor: help;
+}
+
+/* Datumsfeld bei den Terminen */
+.termin-datum { min-width: 4.5rem; }
+
+/* Der letzte Abschnitt braucht Höhe, sonst scrollt er nie in die Markier-Zone des Scrollspy */
+@media (min-width: 992px) {
+    .karten-ende { min-height: 85vh; }
+}
+.termin-btn { min-width: 10.5rem; }
+
+/* Kalender (Flatpickr) im Look der Seite */
+.flatpickr-calendar { font-family: inherit; }
+.flatpickr-day.selected, .flatpickr-day.selected:hover { background: #a8512d; border-color: #a8512d; color: #fff; }
+.flatpickr-day.today { border-color: #c8643c; }
+.flatpickr-day { position: relative; }
+.tagbar {
+    position: absolute; left: 22%; right: 22%; bottom: 3px;
+    height: 4px; border-radius: 2px; background: #ece6d6; overflow: hidden;
+}
+.tagbar > span { display: block; height: 100%; background: #e9cf6a; }
+.flatpickr-day.flatpickr-disabled .tagbar { opacity: .4; }
+
+
+/* ---- Speisenkarten: Foto als Hintergrund, Text liegt darüber ---- */
+.speise { aspect-ratio: 4 / 3; cursor: default; }
+.speise .card-img { height: 100%; object-fit: cover; transition: transform .4s ease; }
+.speise .card-img-overlay {
+    /* Verlauf von unten, damit die weiße Schrift auf jedem Foto lesbar bleibt */
+    background: linear-gradient(to top, rgba(25, 14, 8, .85) 0%, rgba(25, 14, 8, 0) 55%);
+    transition: background .3s ease;
+}
+.speise-text {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, .9);
+    transition: max-height .35s ease, opacity .3s ease;
+}
+/* Hover und Tastatur-Fokus: Text einblenden, Bild leicht abdunkeln */
+.speise:hover .card-img-overlay,
+.speise:focus-within .card-img-overlay,
+.speise:focus .card-img-overlay {
+    background: linear-gradient(to top, rgba(25, 14, 8, .92) 0%, rgba(25, 14, 8, .6) 100%);
+}
+.speise:hover .speise-text,
+.speise:focus-within .speise-text,
+.speise:focus .speise-text { max-height: 12rem; opacity: 1; }
+.speise:hover .card-img { transform: scale(1.04); }
+.speise:focus-visible { outline: 3px solid #f4b183; outline-offset: 2px; }
+/* Touch-Geräte haben kein Hover: dort steht der Text immer da */
+@media (hover: none) {
+    .speise-text { max-height: none; opacity: 1; }
+    .speise .card-img-overlay { background: linear-gradient(to top, rgba(25, 14, 8, .9) 0%, rgba(25, 14, 8, .15) 75%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .speise .card-img, .speise-text, .speise .card-img-overlay { transition: none; }
+    .speise:hover .card-img { transform: none; }
+}

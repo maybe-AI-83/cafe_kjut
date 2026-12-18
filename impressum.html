@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Impressum - Café Kjut</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<!-- flex-column + min-vh-100: Footer bleibt auch auf kurzen Seiten unten -->
+<body class="d-flex flex-column min-vh-100">
+    <header>
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Café Kjut</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#hauptmenu" aria-controls="hauptmenu" aria-label="Menü öffnen">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Offcanvas: auf dem Handy fährt das Menü von rechts herein, ab lg liegt es ganz normal in der Leiste -->
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="hauptmenu" aria-labelledby="hauptmenuTitel">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h5" id="hauptmenuTitel">Menü</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menü schließen"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+          <li class="nav-item"><a class="nav-link" href="speisen.html">Karte</a></li>
+          <li class="nav-item"><a class="nav-link" href="ueber-uns.html">Über uns</a></li>
+          <li class="nav-item"><a class="nav-link" href="listening-cafe.html">Listening Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Reservieren &amp; Kontakt</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-5">
+  <nav aria-label="Brotkrumen">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Start</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Impressum</li>
+    </ol>
+  </nav>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <p class="alert alert-warning">Fiktives Schulprojekt. Alle Angaben sind Platzhalter.</p>
+      <h1 class="mb-4">Impressum</h1>
+      <h2 class="h4">Angaben gemäß § 5 DDG</h2>
+      <address>Café Kjut (Einzelunternehmen)<br>Inhaber: Elia Zöller<br>Im Hinterhof 13<br>20083 Hamburg</address>
+      <h2 class="h4">Kontakt</h2>
+      <p>Telefon: 040 1234567<br>E-Mail: hallo@cafe-kjut.example</p>
+      <h2 class="h4">Umsatzsteuer-ID</h2>
+      <p>DE123456789 (fiktiv)</p>
+    </div>
+  </div>
+</main>
+
+<footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between text-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 Café Kjut</p>
+        <p class="mb-0">Mi–So, 08:00–15:00 Uhr</p>
+        <p class="mb-0 mt-2 mt-md-0"><a class="link-light me-3" href="impressum.html">Impressum</a><a class="link-light" href="datenschutz.html">Datenschutz</a></p>
+    </div>
+    <div class="container text-center small text-light opacity-75 border-top border-secondary mt-3 pt-3">
+        Schulprojekt: fiktives Café, kein echtes Angebot. Einige Bilder sind KI-generiert.
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>

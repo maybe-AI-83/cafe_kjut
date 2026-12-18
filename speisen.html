@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Karte - Café Kjut</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<!-- flex-column + min-vh-100: Footer bleibt auch auf kurzen Seiten unten -->
+<body class="d-flex flex-column min-vh-100" data-bs-spy="scroll" data-bs-target="#kartennav" data-bs-root-margin="-10% 0px -80%" data-bs-smooth-scroll="true" tabindex="0">
+    <header>
+  <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Café Kjut</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#hauptmenu" aria-controls="hauptmenu" aria-label="Menü öffnen">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Offcanvas: auf dem Handy fährt das Menü von rechts herein, ab lg liegt es ganz normal in der Leiste -->
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="hauptmenu" aria-labelledby="hauptmenuTitel">
+        <div class="offcanvas-header">
+          <h2 class="offcanvas-title h5" id="hauptmenuTitel">Menü</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Menü schließen"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Start</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="speisen.html">Karte</a></li>
+          <li class="nav-item"><a class="nav-link" href="ueber-uns.html">Über uns</a></li>
+          <li class="nav-item"><a class="nav-link" href="listening-cafe.html">Listening Café</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontakt.html">Reservieren &amp; Kontakt</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-5">
+  <nav aria-label="Brotkrumen">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="index.html">Start</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Karte</li>
+    </ol>
+  </nav>
+
+  <h1 class="display-4 text-center">Karte</h1>
+  <p class="lead text-center mb-4">Alles im Dreiklang: lokal, saisonal, einfach und doch vielschichtig.</p>
+
+  <!-- Tabs (Pills): drei Bereiche statt einer langen Seite -->
+  <ul class="nav nav-pills justify-content-center mb-5" id="kartenTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-fruehstueck" data-bs-toggle="pill" data-bs-target="#pane-fruehstueck" type="button" role="tab" aria-controls="pane-fruehstueck" aria-selected="true">Frühstück</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-getraenke" data-bs-toggle="pill" data-bs-target="#pane-getraenke" type="button" role="tab" aria-controls="pane-getraenke" aria-selected="false">Getränke</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-zutaten" data-bs-toggle="pill" data-bs-target="#pane-zutaten" type="button" role="tab" aria-controls="pane-zutaten" aria-selected="false">Zutaten &amp; Fragen</button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="pane-fruehstueck" role="tabpanel" aria-labelledby="tab-fruehstueck" tabindex="0">
+      <div class="row">
+        <!-- Scrollspy-Navigation: klebt links und markiert den Abschnitt, in dem man gerade ist (nur ab lg) -->
+        <aside class="col-lg-3 d-none d-lg-block">
+          <nav id="kartennav" class="karten-nav list-group sticky-top" aria-label="Abschnitte der Karte">
+          <a class="list-group-item list-group-item-action" href="#salatschalen">Gesund &amp; Vitamine</a>
+          <a class="list-group-item list-group-item-action" href="#upgrades">Zur Krönung</a>
+          <a class="list-group-item list-group-item-action" href="#deluxeschalen">Proteine &amp; Kraft</a>
+          <a class="list-group-item list-group-item-action" href="#eierspeisen">Eierspeisen</a>
+          <a class="list-group-item list-group-item-action" href="#aufstriche">Aufstriche</a>
+          <a class="list-group-item list-group-item-action" href="#kueche">So kommt es an den Tisch</a>
+          <a class="list-group-item list-group-item-action" href="#reservieren">Reservieren</a>
+          </nav>
+        </aside>
+        <div class="col-lg-9">
+<section id="salatschalen" class="mb-5">
+    <h2 class="h3">Gesund &amp; Vitamine</h2>
+    <p class="text-muted">Knackig und frisch, je nach Saison.</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/garten-gruen.jpg" class="card-img" alt="Salatschale mit Gurke, grüner Paprika, Oliven, Kapern und Minze" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Garten-Grün</h4>
+            <p class="card-text small speise-text mb-0">Salatgurke, grüner Paprika, Oliven, Kapern, Minze, frischer Oregano, mit einem Dressing aus Olivenöl und mildem weißem Balsamico</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/garten-rot.jpg" class="card-img" alt="Salatschale mit Kirschtomaten, roter Paprika, Thymian, Rosmarin und Nüssen" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Garten-Rot</h4>
+            <p class="card-text small speise-text mb-0">Kirschtomaten, rote Paprika, Thymian, Rosmarin und Nüsse, mit einem Dressing aus Olivenöl und fruchtigem dunklem Balsamico</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/garten-weiss.jpg" class="card-img" alt="Salatschale mit dünn geschnittenem Fenchel, Apfel und Fenchelgrün" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Garten-Weiß</h4>
+            <p class="card-text small speise-text mb-0">Fenchel, Kümmel &amp; Fenchelsamen, Apfel, mit einem leichten Dressing aus Olivenöl und gepresster Zitrone</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+<section id="upgrades" class="mb-5">
+    <h2 class="h3">Zur Krönung</h2>
+    <p class="text-muted">Macht jede Salatschale reichhaltiger.</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/feta.jpg" class="card-img" alt="Eingelegter Schafmilchkäse in Würfeln mit Olivenöl und Oregano" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Feta</h4>
+            <p class="card-text small speise-text mb-0">Eingelegter Schafmilchkäse</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/mozzarella.jpg" class="card-img" alt="Büffelmozzarella mit Olivenöl und einem Basilikumblatt" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Mozzarella</h4>
+            <p class="card-text small speise-text mb-0">Büffelmozzarella</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/schinken.jpg" class="card-img" alt="Dünn aufgeschnittener Schinken auf einem Teller" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Elbmarsch-Schinken</h4>
+            <p class="card-text small speise-text mb-0">Dünn aufgeschnitten</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+<section id="deluxeschalen" class="mb-5">
+    <h2 class="h3">Proteine &amp; Kraft</h2>
+    <p class="text-muted">Proteinreich und üppig.</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/lachs-tatar.jpg" class="card-img" alt="Lachs-Tatar auf Skyr mit Dill, Zitrone und rotem Pfeffer" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Lachs-Tatar</h4>
+            <p class="card-text small speise-text mb-0">Tatar mit Skyr, Zitrone, Dill, Meerrettich und rotem Pfeffer</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/thunfisch-tatar.jpg" class="card-img" alt="Thunfisch-Tatar auf Skyr mit Dill, Meerrettich und rotem Pfeffer" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Thunfisch-Tatar</h4>
+            <p class="card-text small speise-text mb-0">Tatar mit Skyr, Zitrone, Dill, Meerrettich und rotem Pfeffer</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/forelle.jpg" class="card-img" alt="Mild geräucherte Forelle mit Senf-Zitronen-Soße und Petersilie" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Forelle</h4>
+            <p class="card-text small speise-text mb-0">Mild geräuchert, mit einer Soße aus Olivenöl, Senf, Zitrone und frischer Petersilie</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/sockeye-lachs.jpg" class="card-img" alt="Mild geräucherter Sockeye-Lachs mit Senf-Zitronen-Soße und Petersilie" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1"><span class="hinweis" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Pazifischer Rotlachs">Sockeye-Lachs</span></h4>
+            <p class="card-text small speise-text mb-0">Mild geräuchert, mit einer Soße aus Olivenöl, Senf, Zitrone und frischer Petersilie</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/roastbeef.jpg" class="card-img" alt="Mariniertes Roastbeef in Scheiben mit Rauke, Mandeln und Parmesan" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Elbmarsch-Roastbeef</h4>
+            <p class="card-text small speise-text mb-0">In Scheiben und würzig mariniert mit Mandeln, Parmesan und Rauke</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/rote-bete-mandel-rauke.jpg" class="card-img" alt="Marinierte Rote Bete in Scheiben mit Rauke, Mandeln und Parmesan" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Rote Bete</h4>
+            <p class="card-text small speise-text mb-0">In Scheiben und würzig mariniert mit Mandeln, Parmesan und Rauke</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+<section id="eierspeisen" class="mb-5">
+    <h2 class="h3">Eierspeisen</h2>
+    <p class="text-muted">Aus der Schale oder der gusseisernen Pfanne.</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/eier-gekocht.jpg" class="card-img" alt="Gekochte Eier, eines halbiert mit weichem Eigelb, mit Schnittlauch" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Gekochte Freilandeier</h4>
+            <p class="card-text small speise-text mb-0">Schlicht und gut, von glücklichen Hühnern aus den Hamburger Vierlanden</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/ruehrei.jpg" class="card-img" alt="Rührei mit Käse und Frühlingszwiebeln" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Rührei aus Freilandeiern</h4>
+            <p class="card-text small speise-text mb-0">Noch besser mit Käse und Frühlingszwiebeln</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/eier-pochiert.jpg" class="card-img" alt="Pochierte Eier in Tomatensud in einer gusseisernen Pfanne" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Pochierte Freilandeier</h4>
+            <p class="card-text small speise-text mb-0">In kräftigem Tomatensud mit Zwiebeln und Knoblauch</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+<section id="aufstriche" class="mb-5">
+    <h2 class="h3">Aufstriche</h2>
+    <p class="text-muted">Zum frisch gebackenen Brot.</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/rote-bete-hummus.jpg" class="card-img" alt="Rote-Beete-Hummus mit Kichererbsen und Sesam, dazu eine Scheibe Brot" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Rote-Beete-Hummus</h4>
+            <p class="card-text small speise-text mb-0">Mit Kichererbsen, Sesam, Zitrone, Rosmarin und Kreuzkümmel</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/thymian-creme.jpg" class="card-img" alt="Thymian-Creme aus Hüttenkäse mit Zitrone, dazu eine Scheibe Brot" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Thymian-Creme</h4>
+            <p class="card-text small speise-text mb-0">Aus Hüttenkäse, Thymian, Zitrone</p>
+          </div>
+        </article>
+      </div>
+      <div class="col">
+        <!-- Karte mit Bild als Hintergrund: card-img füllt die Karte, card-img-overlay legt den Text darüber -->
+        <article class="card speise text-bg-dark border-0 overflow-hidden" tabindex="0">
+          <img src="img/speisen-ki/kurkuma-dattel-creme.jpg" class="card-img" alt="Gelbe Kurkuma-Dattel-Creme mit gehackten Datteln, dazu eine Scheibe Brot" loading="lazy">
+          <div class="card-img-overlay d-flex flex-column justify-content-end">
+            <h4 class="card-title h6 mb-1">Kurkuma-Dattel-Creme</h4>
+            <p class="card-text small speise-text mb-0">Aus Skyr, Datteln, Kurkuma, Zitrone</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+<section id="kueche" class="mb-5">
+    <h2 class="h3 mb-3">So kommt es an den Tisch</h2>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/ofenbroetchen.jpg" data-titel="Frisch gebackene Brötchen im Korb auf einer geblümten Serviette" aria-label="Frisch gebackene Brötchen im Korb auf einer geblümten Serviette vergrößern">
+        <img src="img/ofenbroetchen.jpg" class="object-fit-cover" alt="Frisch gebackene Brötchen im Korb auf einer geblümten Serviette">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/rote-bete-salat.jpg" data-titel="Rote-Bete-Salat mit Rauke und Schafskäse" aria-label="Rote-Bete-Salat mit Rauke und Schafskäse vergrößern">
+        <img src="img/rote-bete-salat.jpg" class="object-fit-cover" alt="Rote-Bete-Salat mit Rauke und Schafskäse">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/griechischer-salat.jpg" data-titel="Salat mit Tomaten, Gurke, Schafskäse und Minze" aria-label="Salat mit Tomaten, Gurke, Schafskäse und Minze vergrößern">
+        <img src="img/griechischer-salat.jpg" class="object-fit-cover" alt="Salat mit Tomaten, Gurke, Schafskäse und Minze">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/thunfischsalat.jpg" data-titel="Thunfischsalat auf Frischkäse mit Sprossen und Kapern" aria-label="Thunfischsalat auf Frischkäse mit Sprossen und Kapern vergrößern">
+        <img src="img/thunfischsalat.jpg" class="object-fit-cover" alt="Thunfischsalat auf Frischkäse mit Sprossen und Kapern">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/skyr-aufstrich.jpg" data-titel="Skyr-Aufstrich mit Chili und Sprossen" aria-label="Skyr-Aufstrich mit Chili und Sprossen vergrößern">
+        <img src="img/skyr-aufstrich.jpg" class="object-fit-cover" alt="Skyr-Aufstrich mit Chili und Sprossen">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/koernerbroetchen.jpg" data-titel="Selbstgebackenes Körnerbrötchen mit Sonnenblumen- und Sesamkörnern" aria-label="Selbstgebackenes Körnerbrötchen mit Sonnenblumen- und Sesamkörnern vergrößern">
+        <img src="img/koernerbroetchen.jpg" class="object-fit-cover" alt="Selbstgebackenes Körnerbrötchen mit Sonnenblumen- und Sesamkörnern">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/paprika-tomaten-salat.jpg" data-titel="Salat mit grüner Paprika, Tomaten und Petersilie" aria-label="Salat mit grüner Paprika, Tomaten und Petersilie vergrößern">
+        <img src="img/paprika-tomaten-salat.jpg" class="object-fit-cover" alt="Salat mit grüner Paprika, Tomaten und Petersilie">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/gurken-minz-salat.jpg" data-titel="Salat mit Gurke, grüner Paprika, Tomaten und Minze" aria-label="Salat mit Gurke, grüner Paprika, Tomaten und Minze vergrößern">
+        <img src="img/gurken-minz-salat.jpg" class="object-fit-cover" alt="Salat mit Gurke, grüner Paprika, Tomaten und Minze">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/forellenfilet.jpg" data-titel="Forellenfilet in Senfsoße mit Kresse" aria-label="Forellenfilet in Senfsoße mit Kresse vergrößern">
+        <img src="img/forellenfilet.jpg" class="object-fit-cover" alt="Forellenfilet in Senfsoße mit Kresse">
+      </button>
+    </div>
+    <div class="col">
+      <button type="button" class="ratio ratio-4x3 border-0 p-0 rounded overflow-hidden card-hover" data-bs-toggle="modal" data-bs-target="#bildModal" data-bild="img/tomaten-kraeuter-sud.jpg" data-titel="Tomatensud mit Petersilie, Thymian und Olivenöl" aria-label="Tomatensud mit Petersilie, Thymian und Olivenöl vergrößern">
+        <img src="img/tomaten-kraeuter-sud.jpg" class="object-fit-cover" alt="Tomatensud mit Petersilie, Thymian und Olivenöl">
+      </button>
+    </div>
+    </div>
+  </section>
+
+          <!-- Schlussabschnitt: gibt dem Scrollspy unten genug Platz und führt zur Reservierung -->
+          <section id="reservieren" class="karten-ende d-flex flex-column justify-content-center align-items-center text-center">
+            <h2 class="h3">Hunger bekommen?</h2>
+            <p class="text-muted">Sichere dir deinen Platz am großen Tisch.</p>
+            <a href="kontakt.html" class="btn btn-dark">Platz anfragen</a>
+          </section>
+
+        </div>
+      </div>
+    </div>
+    <div class="tab-pane fade" id="pane-getraenke" role="tabpanel" aria-labelledby="tab-getraenke" tabindex="0">
+<section id="getraenke" class="mb-5">
+    <h2 class="mb-3">Getränke</h2>
+    <!-- table-responsive: scrollt auf schmalen Displays seitlich -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr><th scope="col">Getränk</th><th scope="col">So servieren wir</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Kaffee</th><td>Kannenweise auf dem Stövchen, Milch(ersatz) optional</td></tr>
+          <tr><th scope="row">Tee</th><td>Kannenweise, aus frischen Kräutern oder Trockenfrüchten</td></tr>
+          <tr><th scope="row">Limonade</th><td>Wechselnd, mit selbstgemachtem Sirup</td></tr>
+          <tr><th scope="row">Wein</th><td>Flaschenweise</td></tr>
+          <tr><th scope="row">Stilles Wasser</th><td>Aus der Karaffe</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+    </div>
+    <div class="tab-pane fade" id="pane-zutaten" role="tabpanel" aria-labelledby="tab-zutaten" tabindex="0">
+<section id="zutaten" class="mb-5">
+    <h2 class="h3">Unsere Hauptzutaten</h2>
+    <ul class="list-unstyled d-flex flex-wrap gap-2">
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Skyr</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Körniger Frischkäse</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Schafsmilchkäse</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Rote Bete</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Frische Kräuter</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Nüsse und Kerne</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Beeren</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Oliven und Kapern</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Datteln</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Natives Olivenöl</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Geröstete Kichererbsen</li>
+      <li class="badge rounded-pill text-bg-light border fs-6 fw-normal">Gesunde Zuckeralternativen</li>
+    </ul>
+  </section>
+<section id="fragen" class="mt-5">
+    <h2 class="mb-3">Häufige Fragen</h2>
+    <!-- Accordion -->
+    <div class="accordion" id="faq">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">Was sind eure gesunden Zuckeralternativen?</button>
+        </h3>
+        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Wir verwenden <span class="hinweis" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Birkenzucker: schmeckt wie Zucker, hat aber deutlich weniger Kalorien">Xylit</span> &amp; <span class="hinweis" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Natürlicher Süßstoff aus Pflanzen, mit kaum Kalorien">Erythrit</span> anstelle von Zucker.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Was steckt im Brot?</button>
+        </h3>
+        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Zum Beispiel Sonnenblumenkerne, Leinsaat, Sesam, Buchweizen, Dinkelmehl und Nüsse.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+    </div>
+  </div>
+</main>
+
+<!-- Ein Modal für alle Bilder -->
+<div class="modal fade" id="bildModal" tabindex="-1" aria-labelledby="bildTitel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="bildTitel"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+      </div>
+      <div class="modal-body"><img id="bildGross" src="img/brot.jpg" class="img-fluid rounded d-block mx-auto" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-light py-4 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between text-center">
+        <p class="mb-2 mb-md-0">&copy; 2026 Café Kjut</p>
+        <p class="mb-0">Mi–So, 08:00–15:00 Uhr</p>
+        <p class="mb-0 mt-2 mt-md-0"><a class="link-light me-3" href="impressum.html">Impressum</a><a class="link-light" href="datenschutz.html">Datenschutz</a></p>
+    </div>
+    <div class="container text-center small text-light opacity-75 border-top border-secondary mt-3 pt-3">
+        Schulprojekt: fiktives Café, kein echtes Angebot. Einige Bilder sind KI-generiert.
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script>
+      // Tooltips einschalten 
+      document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
+
+      // setzt beim Öffnen das angeklickte Bild ein
+      document.querySelector('#bildModal').addEventListener('show.bs.modal', (e) => {
+        const { bild, titel } = e.relatedTarget.dataset;
+        document.querySelector('#bildGross').src = bild;
+        document.querySelector('#bildGross').alt = titel;
+        document.querySelector('#bildTitel').textContent = titel;
+      });
+    </script>
+</body>
+</html>
